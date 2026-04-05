@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: orchestrix-proxy
+    static_configs:
+      - targets: ["proxy:8081"]
+    metrics_path: /stats

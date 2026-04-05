@@ -1,0 +1,49 @@
+%%{init: {'theme': 'dark', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'arial'}}}%%
+
+flowchart TD
+    subgraph EDGE["EDGE"]
+        PROXY["Orchestrix Proxy\nC · Layer 7 Reverse Proxy\nLoad Balancing · Circuit Breaking · Rate Limiting"]
+    end
+
+    subgraph CONTROL["CONTROL"]
+        CONSOLE["Orchestrix Console\nReact · TypeScript · WebSocket\nOperations Dashboard"]
+    end
+
+    subgraph CORE["CORE SERVICES"]
+        ENGINE["Orchestrix Engine\nPython · FastAPI · PostgreSQL\nJob & Workflow Execution"]
+        AI["Orchestrix AI\nPython · LLM · Rules Engine\nIncident Analysis"]
+    end
+
+    subgraph OBS["OBSERVABILITY"]
+        INSIGHTS["System Insights API\nFastAPI · PostgreSQL\nTelemetry Backend"]
+    end
+
+    subgraph SEC["SECURITY"]
+        IAM["Identity Access Service\nFastAPI · JWT · RBAC\nTenant Isolation · Audit Logging"]
+    end
+
+    PROXY --> CONSOLE
+    PROXY --> ENGINE
+
+    CONSOLE --> ENGINE
+    CONSOLE --> AI
+    CONSOLE --> INSIGHTS
+    CONSOLE --> IAM
+
+    ENGINE --> IAM
+    ENGINE --> AI
+
+    AI --> IAM
+    INSIGHTS --> AI
+
+    classDef edgeStyle fill:#c0392b,stroke:#e74c3c,color:#fff,font-weight:bold
+    classDef controlStyle fill:#2471a3,stroke:#2e86c1,color:#fff,font-weight:bold
+    classDef coreStyle fill:#7d3c98,stroke:#8e44ad,color:#fff,font-weight:bold
+    classDef obsStyle fill:#1e8449,stroke:#27ae60,color:#fff,font-weight:bold
+    classDef secStyle fill:#d35400,stroke:#e67e22,color:#fff,font-weight:bold
+
+    class PROXY edgeStyle
+    class CONSOLE controlStyle
+    class ENGINE,AI coreStyle
+    class INSIGHTS obsStyle
+    class IAM secStyle
